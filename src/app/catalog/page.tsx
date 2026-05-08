@@ -60,17 +60,17 @@ export default function CatalogPage() {
     }
     fetchData()
   }, [activeCategory, searchQuery, sortBy, priceRange])
-
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
           @page { size: A4; margin: 0; }
           body { background: white !important; color: black !important; margin: 0; padding: 0; }
+          main { padding-top: 0 !important; margin: 0 !important; }
           .no-print { display: none !important; }
           .print-only { display: block !important; }
           * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-          .catalog-container { width: 210mm; margin: 0 auto; background: white; min-height: 297mm; }
+          .catalog-container { width: 210mm; margin: 0 auto; background: white; min-height: 297mm; position: relative; display: flex; flex-direction: column; }
           .catalog-header { background: #000; color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #D4AF37; }
           .catalog-hero { background: #000; color: white; padding: 25px 40px; margin: 15px; border-radius: 15px; position: relative; overflow: hidden; }
           .catalog-hero::before { content: ""; position: absolute; inset: 0; background-image: url('/hero-bg.png'); background-size: cover; opacity: 0.3; }
@@ -86,20 +86,20 @@ export default function CatalogPage() {
       `}} />
 
       {/* Premium Print Version */}
-      <div className="print-only catalog-container flex flex-col">
+      <div className="print-only catalog-container">
         <div className="catalog-header">
           <div className="flex flex-col">
-            <span className="text-4xl font-black tracking-tighter">WJ <span className="text-[#D4AF37]">IMPORTADOS</span></span>
+            <span className="text-4xl font-black tracking-tighter text-white">WJ <span className="text-[#D4AF37]">IMPORTADOS</span></span>
             <span className="text-[10px] uppercase tracking-widest text-white/60">Do Paraguai para o Brasil</span>
           </div>
-          <div className="text-center">
+          <div className="text-center text-white">
             <h2 className="text-3xl font-black uppercase tracking-widest border-l-4 border-[#D4AF37] pl-6 leading-none">Catálogo<br/><span className="text-[#D4AF37]">Oficial</span></h2>
           </div>
-          <div className="text-right text-[10px] space-y-1">
-            <p className="flex items-center justify-end gap-2"><span className="text-[#D4AF37]">📅</span> {new Date().toLocaleDateString()} {new Date().toLocaleTimeString().slice(0, 5)}</p>
-            <p className="flex items-center justify-end gap-2"><span className="text-[#D4AF37]">📞</span> WhatsApp: (55) XXXXXXXXX</p>
-            <p className="flex items-center justify-end gap-2"><span className="text-[#D4AF37]">🌐</span> Site: wjimportados.com.br</p>
-            <p className="flex items-center justify-end gap-2"><span className="text-[#D4AF37]">📸</span> @wjimportados</p>
+          <div className="text-right text-[10px] space-y-1 text-white">
+            <p>📅 {new Date().toLocaleDateString()} {new Date().toLocaleTimeString().slice(0, 5)}</p>
+            <p>📞 WhatsApp: (69) 9290-5283</p>
+            <p>🌐 Site: wjimportados.com.br</p>
+            <p>📸 @wjimportados</p>
           </div>
         </div>
 
@@ -107,22 +107,22 @@ export default function CatalogPage() {
           <div className="catalog-hero-content grid grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
               <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-[0.2em]">Os melhores</span>
-              <h1 className="text-4xl font-black leading-none">IMPORTADOS <br/><span className="text-[#D4AF37]">DO PARAGUAI</span></h1>
+              <h1 className="text-4xl font-black leading-none text-white">IMPORTADOS <br/><span className="text-[#D4AF37]">DO PARAGUAI</span></h1>
               <p className="text-xs text-white/70 italic">Qualidade, procedência e atendimento premium.</p>
               <div className="grid grid-cols-2 gap-4 pt-4">
                 <div className="flex items-center gap-2">
-                  <div className="p-1 rounded-full border border-[#D4AF37]"><span className="text-[10px]">✔</span></div>
-                  <span className="text-[8px] font-bold uppercase">Produtos 100% Originais</span>
+                  <div className="p-1 rounded-full border border-[#D4AF37] text-white"><span className="text-[10px]">✔</span></div>
+                  <span className="text-[8px] font-bold uppercase text-white">Produtos 100% Originais</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="p-1 rounded-full border border-[#D4AF37]"><span className="text-[10px]">✈</span></div>
-                  <span className="text-[8px] font-bold uppercase">Entrega em todo Brasil</span>
+                  <div className="p-1 rounded-full border border-[#D4AF37] text-white"><span className="text-[10px]">✈</span></div>
+                  <span className="text-[8px] font-bold uppercase text-white">Entrega em todo Brasil</span>
                 </div>
               </div>
             </div>
             <div className="flex justify-end items-center gap-6">
                <div className="bg-white p-2 rounded-lg">
-                 <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://wa.me/55XXXXXXXXXXX" alt="QR WhatsApp" className="w-20 h-20" />
+                 <img src={`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://wa.me/556992905283`} alt="QR WhatsApp" className="w-20 h-20" />
                  <p className="text-[8px] text-black font-bold text-center mt-1">WHATSAPP</p>
                </div>
                <div className="text-right">
@@ -169,20 +169,20 @@ export default function CatalogPage() {
           ))}
         </div>
 
-        <div className="footer-print mt-auto">
+        <div className="footer-print mt-auto text-white">
            <div className="flex items-center gap-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D4AF37] text-black">
                 <span className="font-black text-xl">WJ</span>
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-xs uppercase tracking-tighter text-white">WJ IMPORTADOS</span>
+                <span className="font-bold text-xs uppercase tracking-tighter">WJ IMPORTADOS</span>
                 <span className="text-[8px] text-white/50">Qualidade & Confiança</span>
               </div>
            </div>
            <div className="flex gap-8 text-[8px] uppercase font-bold tracking-widest">
               <div className="flex flex-col">
                  <span className="text-[#D4AF37]">WHATSAPP</span>
-                 <span>(55) XXXXXXXX</span>
+                 <span>(69) 9290-5283</span>
               </div>
               <div className="flex flex-col">
                  <span className="text-[#D4AF37]">INSTAGRAM</span>
@@ -199,7 +199,7 @@ export default function CatalogPage() {
                 <p className="text-xs font-black">01 / 01</p>
               </div>
               <div className="bg-white p-1 rounded">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=50x50&data=https://wjimportados.com.br" alt="QR Website" className="w-8 h-8" />
+                <img src={`https://api.qrserver.com/v1/create-qr-code/?size=50x50&data=https://wjimportados.com.br`} alt="QR Website" className="w-8 h-8" />
               </div>
            </div>
         </div>
@@ -208,7 +208,7 @@ export default function CatalogPage() {
       {/* Screen Version */}
       <div className="container mx-auto px-4 py-8 md:py-12 no-print">
         <div className="flex flex-col space-y-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 no-print">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Catálogo Completo</h1>
               <p className="text-muted-foreground mt-2">Encontre os melhores produtos com os melhores preços.</p>
@@ -253,7 +253,6 @@ export default function CatalogPage() {
                   ))}
                 </div>
               </div>
-
               <div className="space-y-4">
                 <h3 className="font-bold text-sm uppercase tracking-widest">Ordenação</h3>
                 <select 
@@ -266,7 +265,6 @@ export default function CatalogPage() {
                   <option value="price-desc">Maior Preço</option>
                 </select>
               </div>
-
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <h3 className="font-bold text-sm uppercase tracking-widest">Preço Máximo</h3>

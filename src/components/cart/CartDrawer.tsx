@@ -15,11 +15,10 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 export function CartDrawer() {
-  const { items, removeItem, updateQuantity, total } = useCartStore()
-  const [open, setOpen] = useState(false)
+  const { items, removeItem, updateQuantity, total, isOpen, setIsOpen } = useCartStore()
 
     const handleCheckout = () => {
-      const phoneNumber = '55XXXXXXXXXXX' // <--- SUBSTITUA PELO SEU NÚMERO
+      const phoneNumber = '556992905283' // <--- SUBSTITUA PELO SEU NÚMERO
       
       let message = `*NOVO PEDIDO - WJ IMPORTADOS*\n\n`
       message += `Olá! Gostaria de finalizar o seguinte pedido:\n`
@@ -38,7 +37,7 @@ export function CartDrawer() {
     }
 
     return (
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={isOpen} onOpenChange={setIsOpen}>
         {/* ... restante do código do trigger ... */}
         <SheetTrigger
           className={buttonVariants({ variant: "outline", size: "icon", className: "relative h-10 w-10 rounded-full border-border/40 bg-background/50 backdrop-blur-md" })}
@@ -60,7 +59,7 @@ export function CartDrawer() {
               <div className="flex h-full flex-col items-center justify-center space-y-4 text-center">
                 <ShoppingCart className="h-16 w-16 text-muted-foreground/30" />
                 <p className="text-lg font-medium text-muted-foreground">Seu carrinho está vazio</p>
-                <Button variant="outline" onClick={() => setOpen(false)}>
+                <Button variant="outline" onClick={() => setIsOpen(false)}>
                   Continuar comprando
                 </Button>
               </div>

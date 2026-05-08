@@ -40,7 +40,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/5 bg-black/40 backdrop-blur-xl transition-all duration-300">
+    <header className="fixed top-0 z-50 w-full border-b border-white/5 bg-black/40 backdrop-blur-xl transition-all duration-300 no-print">
       <div className="container mx-auto px-4 flex h-20 items-center justify-between">
         
         {/* Mobile Menu */}
