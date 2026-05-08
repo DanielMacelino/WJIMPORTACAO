@@ -49,73 +49,26 @@
 }
 
 :root {
-  --background: oklch(0.12 0 0); /* Muito escuro, quase preto */
-  --foreground: oklch(0.98 0 0); /* Branco prateado */
-  --card: oklch(0.15 0 0);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.15 0 0);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.75 0.15 80); /* Dourado */
-  --primary-foreground: oklch(0.12 0 0);
-  --secondary: oklch(0.25 0 0);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.25 0 0);
-  --muted-foreground: oklch(0.70 0 0);
-  --accent: oklch(0.75 0.15 80 / 20%);
-  --accent-foreground: oklch(0.75 0.15 80); /* Dourado */
-  --destructive: oklch(0.5 0.2 20);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.75 0.15 80); /* Dourado no anel de foco */
-  --chart-1: oklch(0.75 0.15 80);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.5rem;
-  --sidebar: oklch(0.15 0 0);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.75 0.15 80);
-  --sidebar-primary-foreground: oklch(0.12 0 0);
-  --sidebar-accent: oklch(0.25 0 0);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.75 0.15 80);
-}
-
-.dark {
-  --background: oklch(0.12 0 0); /* Escuro sólido para luxury */
+  --background: oklch(0.08 0 0); /* Preto profundo */
   --foreground: oklch(0.98 0 0);
-  --card: oklch(0.15 0 0);
+  --card: oklch(0.12 0 0 / 70%); /* Vidro fumê */
   --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.15 0 0);
+  --popover: oklch(0.12 0 0);
   --popover-foreground: oklch(0.98 0 0);
   --primary: oklch(0.75 0.15 80); /* Dourado WJ */
-  --primary-foreground: oklch(0.12 0 0);
-  --secondary: oklch(0.25 0 0);
+  --primary-foreground: oklch(0.05 0 0);
+  --secondary: oklch(0.20 0 0);
   --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.25 0 0);
-  --muted-foreground: oklch(0.70 0 0);
+  --muted: oklch(0.15 0 0);
+  --muted-foreground: oklch(0.65 0 0);
   --accent: oklch(0.75 0.15 80 / 15%);
   --accent-foreground: oklch(0.75 0.15 80);
   --destructive: oklch(0.5 0.2 20);
+  --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --input: oklch(1 0 0 / 5%);
   --ring: oklch(0.75 0.15 80);
-  --chart-1: oklch(0.75 0.15 80);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.15 0 0);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.75 0.15 80);
-  --sidebar-primary-foreground: oklch(0.12 0 0);
-  --sidebar-accent: oklch(0.25 0 0);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.75 0.15 80);
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -124,8 +77,51 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: 
+      radial-gradient(at 0% 0%, oklch(0.75 0.15 80 / 5%) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, oklch(0.75 0.15 80 / 8%) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, oklch(0.75 0.15 80 / 5%) 0px, transparent 50%),
+      linear-gradient(to bottom, oklch(0.08 0 0), oklch(0.05 0 0));
+    background-attachment: fixed;
+    position: relative;
   }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(oklch(1 0 0 / 3%) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
+}
+
+/* Glassmorphism Utility */
+.glass {
+  @apply bg-card/60 backdrop-blur-xl border border-white/5;
+}
+
+.text-glow {
+  text-shadow: 0 0 20px oklch(0.75 0.15 80 / 40%);
+}
+
+.gold-gradient {
+  @apply bg-gradient-to-r from-[#D4AF37] via-[#F9E2AF] to-[#D4AF37] bg-clip-text text-transparent;
+}
+
+.gold-button {
+  @apply bg-gradient-to-r from-[#D4AF37] to-[#B8860B] hover:from-[#B8860B] hover:to-[#D4AF37] text-black font-bold border-none transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.3)];
+}
+
+.gold-border {
+  @apply border border-[#D4AF37]/30 hover:border-[#D4AF37]/60 transition-all;
 }

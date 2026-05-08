@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   description: "Ecommerce premium e catálogo virtual com pedidos via WhatsApp.",
 };
 
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -19,18 +21,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body className={`${inter.className} min-h-screen bg-background antialiased flex flex-col`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          disableTransitionOnChange
-        >
+      <body className={`${inter.className} min-h-screen bg-background antialiased flex flex-col dark`}>
           <Navbar />
-          <main className="flex-1 flex flex-col">
+          <main className="flex-1 flex flex-col pt-20">
             {children}
           </main>
           <Toaster />
-        </ThemeProvider>
+          <WhatsAppButton />
       </body>
     </html>
   );

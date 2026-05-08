@@ -34,14 +34,10 @@ export async function proxy(request: NextRequest) {
   // Protect all routes inside /dashboard
   if (request.nextUrl.pathname.startsWith('/dashboard')) {
     if (!user) {
-      // no user, redirect to login page
       const url = request.nextUrl.clone()
       url.pathname = '/login'
       return NextResponse.redirect(url)
     }
-
-    // Role verification logic would go here if you use Supabase auth user metadata
-    // For now we just verify authentication
   }
 
   return supabaseResponse
