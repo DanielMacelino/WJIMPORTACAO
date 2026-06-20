@@ -48,8 +48,7 @@ export default function ProductDetailsPage() {
       id: product.id,
       name: product.name,
       price: Number(product.price),
-      image: product.images?.[0] || '',
-      quantity: 1
+      image: product.images?.[0] || ''
     })
     toast.success('Adicionado ao carrinho!')
   }
