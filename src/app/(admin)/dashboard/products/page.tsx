@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { Plus, Pencil, Trash2, Package, ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { createClient } from '@/lib/supabase/client'
+import { getProducts, deleteProduct } from '@/actions/product'
 import { toast } from 'sonner'
 import Link from 'next/link'
 import {
@@ -21,19 +21,13 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
-  const supabase = createClient()
-
   const fetchProducts = async () => {
     setLoading(true)
-    const { data, error } = await supabase
-      .from('Product')
-      .select('*, category:Category(name)')
-      .order('createdAt', { ascending: false })
-
-    if (error) {
-      toast.error('Erro ao carregar produtos')
-    } else {
+    const data = await getProducts()
+    if (data) {
       setProducts(data || [])
+    } else {
+      toast.error('Erro ao carregar produtos')
     }
     setLoading(false)
   }
@@ -45,9 +39,9 @@ export default function ProductsPage() {
   const handleDelete = async (id: string) => {
     if (!confirm('Tem certeza que deseja excluir este produto?')) return
 
-    const { error } = await supabase.from('Product').delete().eq('id', id)
+    const res = await deleteProduct(id)
 
-    if (error) {
+    if (res?.error) {
       toast.error('Erro ao excluir produto')
     } else {
       toast.success('Produto excluído com sucesso')

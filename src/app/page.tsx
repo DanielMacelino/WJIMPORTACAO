@@ -6,22 +6,15 @@ import { ArrowRight, Star, Zap, Loader2, ShieldCheck, Award, Truck, Headphones }
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { AddToCartDialog } from '@/components/cart/AddToCartDialog'
-import { createClient } from '@/lib/supabase/client'
+import { getProducts } from '@/actions/product'
 
 export default function Home() {
   const [featuredProducts, setFeaturedProducts] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
-  const supabase = createClient()
-
   useEffect(() => {
     const fetchFeatured = async () => {
-      const { data } = await supabase
-        .from('Product')
-        .select('*, category:Category(name)')
-        .limit(4)
-        .order('createdAt', { ascending: false })
-      
-      if (data) setFeaturedProducts(data)
+      const data = await getProducts()
+      if (data) setFeaturedProducts(data.slice(0, 4))
       setLoading(false)
     }
     fetchFeatured()

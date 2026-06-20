@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { Lock, Mail, PackageSearch, User } from 'lucide-react'
 import Link from 'next/link'
+import { signIn, useSession } from 'next-auth/react'
+import { registerUser } from '@/actions/auth'
 
 export default function LoginPage() {
   const [isRegistering, setIsRegistering] = useState(false)
@@ -17,79 +18,67 @@ export default function LoginPage() {
   const [name, setName] = useState('')
   const [loading, setLoading] = useState(false)
   const router = useRouter()
-  const supabase = createClient()
-  const ADMIN_EMAILS = ['danielmarcelinomunizfreitas@gmail.com', 'admin@wjimportados.com']
+  const { data: session, status } = useSession()
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
 
     if (isRegistering) {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: name,
-          }
-        }
-      })
-
-      if (error) {
-        toast.error(error.message || 'Erro ao cadastrar.')
+      const res = await registerUser({ name, email, password })
+      if (res?.error) {
+        toast.error(res.error)
         setLoading(false)
         return
       }
 
-      // Tenta criar o perfil na tabela User manualmente (caso o trigger falhe)
-      if (data.user) {
-        await supabase.from('User').insert([
-          { 
-            id: data.user.id, 
-            email: email, 
-            name: name, 
-            role: 'CUSTOMER' 
-          }
-        ])
-      }
-
-      toast.success('Cadastro realizado com sucesso!')
-      setIsRegistering(false)
-    } else {
-      const { data, error } = await supabase.auth.signInWithPassword({
+      toast.success('Cadastro realizado com sucesso! Fazendo login...')
+      
+      const signInRes = await signIn('credentials', {
         email,
         password,
+        redirect: false
       })
 
-      if (error) {
-        console.error('ERRO DE LOGIN DETALHADO:', error.message, error.status)
-        toast.error(`Falha no login: ${error.message}`)
+      if (signInRes?.error) {
+        toast.error('Erro ao fazer login automático.')
+      } else {
+        router.push('/')
+        router.refresh()
+      }
+      
+    } else {
+      const res = await signIn('credentials', {
+        email,
+        password,
+        redirect: false
+      })
+
+      if (res?.error) {
+        toast.error('E-mail ou senha incorretos.')
         setLoading(false)
         return
       }
 
       toast.success('Login realizado com sucesso!')
       
-      const isAdmin = ADMIN_EMAILS.includes(data.user?.email || '')
-      
       setTimeout(() => {
-        window.location.href = isAdmin ? '/dashboard' : '/'
+        // Redirecionamento baseado na role será lidado na raiz ou aqui se quisermos, 
+        // mas como não temos a role imediatamente no retorno do signIn (sem fazer fecth),
+        // recarregamos a página e o layout/navbar lida com isso, ou mandamos pra raiz.
+        router.push('/')
+        router.refresh()
       }, 500)
     }
     setLoading(false)
   }
 
-  // Se o usuário já estiver logado, redireciona direto
   useEffect(() => {
-    const checkUser = async () => {
-      const { data: { user } } = await supabase.auth.getUser()
-      if (user) {
-        const isAdmin = ADMIN_EMAILS.includes(user.email || '')
-        router.push(isAdmin ? '/dashboard' : '/')
-      }
+    if (status === 'authenticated') {
+      const isAdmin = session?.user?.role === 'ADMIN'
+      router.push(isAdmin ? '/dashboard' : '/')
     }
-    checkUser()
-  }, [router, supabase.auth])
+  }, [status, router, session])
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center p-4">

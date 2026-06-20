@@ -6,7 +6,8 @@ import { Search, Filter, Loader2, ShoppingBag, FileText } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { AddToCartDialog } from '@/components/cart/AddToCartDialog'
-import { createClient } from '@/lib/supabase/client'
+import { getProducts } from '@/actions/product'
+import { getCategories } from '@/actions/category'
 import { toast } from 'sonner'
 import Link from 'next/link'
 
@@ -19,41 +20,37 @@ export default function CatalogPage() {
   const [sortBy, setSortBy] = useState('newest')
   const [priceRange, setPriceRange] = useState(15000)
   
-  const supabase = createClient()
-
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true)
       
-      let query = supabase
-        .from('Product')
-        .select('*, Category(name)')
-      
-      if (activeCategory !== 'Todos') {
-        query = query.eq('Category.name', activeCategory)
-      }
-      
-      if (searchQuery) {
-        query = query.ilike('name', `%${searchQuery}%`)
-      }
+      try {
+        const data = await getProducts()
+        if (data) {
+          let filtered = data.filter(p => p.price <= priceRange)
+          
+          if (activeCategory !== 'Todos') {
+            filtered = filtered.filter(p => p.category?.name === activeCategory)
+          }
+          
+          if (searchQuery) {
+            filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()))
+          }
 
-      query = query.lte('price', priceRange)
+          let sorted = [...filtered]
+          if (sortBy === 'price-asc') sorted.sort((a, b) => Number(a.price) - Number(b.price))
+          if (sortBy === 'price-desc') sorted.sort((a, b) => Number(b.price) - Number(a.price))
+          if (sortBy === 'newest') sorted.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+          
+          setProducts(sorted)
+        }
 
-      const { data, error } = await query
-      
-      if (error) {
+        const catData = await getCategories()
+        if (catData) {
+          setCategories(['Todos', ...catData.map(c => c.name)])
+        }
+      } catch (error) {
         toast.error('Erro ao carregar catálogo')
-      } else if (data) {
-        let sorted = [...data]
-        if (sortBy === 'price-asc') sorted.sort((a, b) => a.price - b.price)
-        if (sortBy === 'price-desc') sorted.sort((a, b) => b.price - a.price)
-        if (sortBy === 'newest') sorted.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-        setProducts(sorted)
-      }
-
-      const { data: catData } = await supabase.from('Category').select('name')
-      if (catData) {
-        setCategories(['Todos', ...catData.map(c => c.name)])
       }
       
       setLoading(false)
@@ -147,7 +144,7 @@ export default function CatalogPage() {
                   className="mix-blend-multiply" 
                 />
                 <div className="absolute top-2 left-2 flex gap-1">
-                  <span className="bg-[#D4AF37] text-black text-[7px] font-black px-1.5 py-0.5 rounded-full uppercase">{product.Category?.name}</span>
+                  <span className="bg-[#D4AF37] text-black text-[7px] font-black px-1.5 py-0.5 rounded-full uppercase">{product.category?.name || 'Geral'}</span>
                   <span className="bg-green-500 text-white text-[7px] font-black px-1.5 py-0.5 rounded-full uppercase">Estoque OK</span>
                 </div>
               </div>
@@ -312,7 +309,7 @@ export default function CatalogPage() {
                       </Link>
                       <div className="p-5 flex flex-col flex-1">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[10px] font-bold text-primary uppercase tracking-wider">{product.Category?.name}</span>
+                          <span className="text-[10px] font-bold text-primary uppercase tracking-wider">{product.category?.name || 'Geral'}</span>
                           <span className="text-[10px] text-muted-foreground">Estoque OK</span>
                         </div>
                         <Link href={`/product/${product.slug}`}>

@@ -7,33 +7,19 @@ import { CartDrawer } from '../cart/CartDrawer'
 import { PackageSearch, Menu, Search, User, LogOut, ShoppingBag, ChevronRight } from 'lucide-react'
 import { Button, buttonVariants } from '../ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet'
-import { createClient } from '@/lib/supabase/client'
 import { useRouter, usePathname } from 'next/navigation'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
+import { useSession, signOut } from 'next-auth/react'
 
 export function Navbar() {
-  const [user, setUser] = useState<any>(null)
-  const supabase = createClient()
   const router = useRouter()
   const pathname = usePathname()
-
-  useEffect(() => {
-    const getUser = async () => {
-      const { data: { user } } = await supabase.auth.getUser()
-      setUser(user)
-    }
-    getUser()
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
-    })
-
-    return () => subscription.unsubscribe()
-  }, [])
+  const { data: session } = useSession()
+  const user = session?.user
 
   const handleLogout = async () => {
-    await supabase.auth.signOut()
+    await signOut({ redirect: false })
     toast.success('Sessão encerrada.')
     router.refresh()
     router.push('/')

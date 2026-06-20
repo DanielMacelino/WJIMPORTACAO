@@ -6,9 +6,10 @@ import { ArrowLeft, Save, Loader2, Image as ImageIcon, Plus, Trash2 } from 'luci
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
 import Link from 'next/link'
+import { getCategories, createCategory } from '@/actions/category'
+import { getProduct, createProduct, updateProduct } from '@/actions/product'
 
 interface ProductFormProps {
   productId?: string
@@ -16,7 +17,6 @@ interface ProductFormProps {
 
 export function ProductForm({ productId }: ProductFormProps) {
   const router = useRouter()
-  const supabase = createClient()
   const [loading, setLoading] = useState(false)
   const [categories, setCategories] = useState<any[]>([])
   
@@ -32,17 +32,13 @@ export function ProductForm({ productId }: ProductFormProps) {
   useEffect(() => {
     const fetchData = async () => {
       // Carrega categorias
-      const { data: catData } = await supabase.from('Category').select('*')
+      const catData = await getCategories()
       if (catData) setCategories(catData)
 
       // Se for edição, carrega o produto
       if (productId) {
         setLoading(true)
-        const { data: prodData, error } = await supabase
-          .from('Product')
-          .select('*')
-          .eq('id', productId)
-          .single()
+        const prodData = await getProduct(productId)
         
         if (prodData) {
           setFormData({
@@ -65,27 +61,19 @@ export function ProductForm({ productId }: ProductFormProps) {
     if (!file) return
 
     setLoading(true)
-    const fileExt = file.name.split('.').pop()
-    const fileName = `${Math.random()}.${fileExt}`
-    const filePath = `product-images/${fileName}`
 
-    const { error: uploadError } = await supabase.storage
-      .from('products')
-      .upload(filePath, file)
-
-    if (uploadError) {
-      toast.error('Erro ao subir imagem')
-      setLoading(false)
-      return
-    }
-
-    const { data: { publicUrl } } = supabase.storage
-      .from('products')
-      .getPublicUrl(filePath)
-
-    setFormData(prev => ({ ...prev, imageUrls: [...prev.imageUrls, publicUrl] }))
-    toast.success('Imagem adicionada!')
-    setLoading(false)
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64String = reader.result as string;
+      setFormData(prev => ({ ...prev, imageUrls: [...prev.imageUrls, base64String] }));
+      toast.success('Imagem adicionada!');
+      setLoading(false);
+    };
+    reader.onerror = () => {
+      toast.error('Erro ao processar imagem');
+      setLoading(false);
+    };
+    reader.readAsDataURL(file);
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -100,25 +88,19 @@ export function ProductForm({ productId }: ProductFormProps) {
       stock: parseInt(formData.stock),
       categoryId: formData.categoryId,
       images: formData.imageUrls,
-      updatedAt: new Date().toISOString()
     }
 
     let error;
     if (productId) {
-      const { error: err } = await supabase
-        .from('Product')
-        .update(productPayload)
-        .eq('id', productId)
-      error = err
+      const res = await updateProduct(productId, productPayload)
+      if (res?.error) error = res.error
     } else {
-      const { error: err } = await supabase
-        .from('Product')
-        .insert([{ ...productPayload, createdAt: new Date().toISOString() }])
-      error = err
+      const res = await createProduct(productPayload)
+      if (res?.error) error = res.error
     }
 
     if (error) {
-      toast.error('Erro ao salvar produto: ' + error.message)
+      toast.error('Erro ao salvar produto: ' + error)
     } else {
       toast.success(productId ? 'Produto atualizado!' : 'Produto criado com sucesso!')
       router.push('/dashboard/products')
@@ -225,19 +207,14 @@ export function ProductForm({ productId }: ProductFormProps) {
                       if (!name) return;
                       
                       setLoading(true);
-                      const slug = name.toLowerCase().replace(/[^a-z0-9]/g, '-');
-                      const { data, error } = await supabase
-                        .from('Category')
-                        .insert([{ name, slug }])
-                        .select()
-                        .single();
+                      const res = await createCategory(name);
                       
-                      if (error) {
+                      if (res?.error) {
                         toast.error('Erro ao criar categoria');
-                      } else {
+                      } else if (res?.data) {
                         toast.success('Categoria criada!');
-                        setCategories([...categories, data]);
-                        setFormData({...formData, categoryId: data.id});
+                        setCategories([...categories, res.data]);
+                        setFormData({...formData, categoryId: res.data.id});
                         input.value = '';
                       }
                       setLoading(false);

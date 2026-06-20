@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { Package, ShoppingBag, Users, DollarSign, Plus, Settings, Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { createClient } from '@/lib/supabase/client'
+import { getDashboardStats } from '@/actions/stats'
 import { AdminGuard } from '@/components/auth/AdminGuard'
 
 export default function AdminDashboard() {
@@ -13,23 +13,12 @@ export default function AdminDashboard() {
     ordersCount: 0,
     loading: true
   })
-  const supabase = createClient()
-
   useEffect(() => {
     const fetchStats = async () => {
-      // Conta produtos
-      const { count: pCount } = await supabase
-        .from('Product')
-        .select('*', { count: 'exact', head: true })
-
-      // Conta pedidos
-      const { count: oCount } = await supabase
-        .from('Order')
-        .select('*', { count: 'exact', head: true })
-
+      const stats = await getDashboardStats()
       setStats({
-        productsCount: pCount || 0,
-        ordersCount: oCount || 0,
+        productsCount: stats.productsCount || 0,
+        ordersCount: stats.ordersCount || 0,
         loading: false
       })
     }

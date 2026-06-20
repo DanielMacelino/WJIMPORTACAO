@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
+import { getProductBySlug } from '@/actions/product'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft, ShoppingCart, Star, ShieldCheck, Truck, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
@@ -17,17 +17,11 @@ export default function ProductDetailsPage() {
   const [loading, setLoading] = useState(true)
   const [activeImage, setActiveImage] = useState(0)
   const addItem = useCartStore((state) => state.addItem)
-  const supabase = createClient()
-
   useEffect(() => {
     const fetchProduct = async () => {
-      const { data, error } = await supabase
-        .from('Product')
-        .select('*, category:Category(name)')
-        .eq('slug', slug)
-        .single()
+      const data = await getProductBySlug(slug as string)
 
-      if (error || !data) {
+      if (!data) {
         toast.error('Produto não encontrado')
         router.push('/catalog')
       } else {
@@ -36,7 +30,7 @@ export default function ProductDetailsPage() {
       setLoading(false)
     }
     fetchProduct()
-  }, [slug])
+  }, [slug, router])
 
   if (loading) {
     return (
