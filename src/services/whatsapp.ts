@@ -37,6 +37,6 @@ export function generateWhatsAppMessage(cartItems: CartItem[], data: CheckoutDat
   return encodeURIComponent(message)
 }
 
-export function getWhatsAppLink(message: string, phone: string = '5511999999999') {
+export function getWhatsAppLink(message: string, phone: string = '595976847091') {
   return `https://wa.me/${phone}?text=${message}`
 }

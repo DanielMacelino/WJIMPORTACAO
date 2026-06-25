@@ -94,7 +94,7 @@ export default function CatalogPage() {
           </div>
           <div className="text-right text-[10px] space-y-1 text-white">
             <p>📅 {new Date().toLocaleDateString()} {new Date().toLocaleTimeString().slice(0, 5)}</p>
-            <p>📞 WhatsApp: (69) 9290-5283</p>
+            <p>📞 WhatsApp: +595 976 847091</p>
             <p>🌐 Site: wjimportados.com.br</p>
             <p>📸 @wjimportados</p>
           </div>
@@ -119,7 +119,7 @@ export default function CatalogPage() {
             </div>
             <div className="flex justify-end items-center gap-6">
                <div className="bg-white p-2 rounded-lg">
-                 <img src={`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://wa.me/556992905283`} alt="QR WhatsApp" className="w-20 h-20" />
+                 <img src={`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://wa.me/595976847091`} alt="QR WhatsApp" className="w-20 h-20" />
                  <p className="text-[8px] text-black font-bold text-center mt-1">WHATSAPP</p>
                </div>
                <div className="text-right">
@@ -179,7 +179,7 @@ export default function CatalogPage() {
            <div className="flex gap-8 text-[8px] uppercase font-bold tracking-widest">
               <div className="flex flex-col">
                  <span className="text-[#D4AF37]">WHATSAPP</span>
-                 <span>(69) 9290-5283</span>
+                 <span>+595 976 847091</span>
               </div>
               <div className="flex flex-col">
                  <span className="text-[#D4AF37]">INSTAGRAM</span>

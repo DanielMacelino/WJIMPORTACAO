@@ -18,7 +18,7 @@ export function CartDrawer() {
   const { items, removeItem, updateQuantity, total, isOpen, setIsOpen } = useCartStore()
 
     const handleCheckout = () => {
-      const phoneNumber = '556992905283' // <--- SUBSTITUA PELO SEU NÚMERO
+      const phoneNumber = '595976847091' // <--- SUBSTITUA PELO SEU NÚMERO
       
       let message = `*NOVO PEDIDO - WJ IMPORTADOS*\n\n`
       message += `Olá! Gostaria de finalizar o seguinte pedido:\n`

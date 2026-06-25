@@ -126,7 +126,7 @@ export default function AboutPage() {
             Nossa equipe está pronta para te atender e tirar todas as suas dúvidas agora mesmo.
           </p>
           <a 
-            href="https://wa.me/556992905283" 
+            href="https://wa.me/595976847091" 
             target="_blank"
             className="inline-flex h-14 items-center justify-center rounded-full bg-white px-8 text-lg font-bold text-primary hover:bg-white/90 transition-all scale-105 active:scale-100 shadow-xl"
           >

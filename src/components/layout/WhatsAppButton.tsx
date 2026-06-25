@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { MessageCircle } from 'lucide-react'
 
 export function WhatsAppButton() {
-  const phoneNumber = '556992905283' // <--- SUBSTITUA PELO SEU NÚMERO COM DDD
+  const phoneNumber = '595976847091' // <--- SUBSTITUA PELO SEU NÚMERO COM DDD
   const message = encodeURIComponent('Olá WJ Importados! Gostaria de tirar uma dúvida sobre um produto.')
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`
 
